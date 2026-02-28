@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fine Art Restoration LLC | Katja Grauman</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- NÁVRH 1: CLASSIC MUSEUM --- */
+        :root {
+            --navy: #003471;
+            --tan: #f5e0b9;
+            --ochre: #926f2b;
+            --bg-page: #ffffff;
+            --font-head: 'Playfair Display', serif;
+            --font-body: 'Lora', serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: var(--font-body); 
+            color: #333; 
+            background-color: var(--bg-page); 
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header { 
+            background-color: var(--navy); 
+            padding: 40px 20px 20px; 
+            text-align: center;
+        }
+        .logo {
+            font-family: var(--font-head);
+            font-size: 3.5rem;
+            color: var(--tan);
+            text-decoration: none;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 20px;
+        }
+        .logo span.big { font-size: 4.5rem; color: var(--ochre); }
+        
+        nav { 
+            background-color: var(--tan); 
+            display: flex; 
+            justify-content: center;
+            gap: 40px; 
+            padding: 15px; 
+            border-top: 2px solid var(--ochre);
+            border-bottom: 4px solid var(--navy);
+            position: sticky; 
+            top: 0;
+            z-index: 1000;
+        }
+        nav a { 
+            color: var(--navy); 
+            text-decoration: none; 
+            font-family: var(--font-head);
+            font-weight: 600; 
+            font-size: 1rem; 
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--ochre); }
+
+        /* --- GLOBAL SECTION STYLES --- */
+        section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+        .bg-tan { background-color: rgba(245, 224, 185, 0.2); }
+        
+        .section-title {
+            font-family: var(--font-head);
+            font-size: 2.5rem;
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid var(--ochre);
+            padding-bottom: 15px;
+        }
+
+        /* --- HOME (WELCOME) --- */
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .home-text h2 {
+            font-family: var(--font-head);
+            color: var(--ochre);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .home-text p { margin-bottom: 20px; }
+        .home-img img {
+            width: 100%; border: 10px solid var(--navy); outline: 2px solid var(--ochre); outline-offset: -16px;
+        }
+
+        /* --- ABOUT --- */
+        .about-wrap { display: flex; gap: 50px; }
+        .about-img { flex: 0 0 350px; }
+        .about-img img { width: 100%; border: 4px solid var(--ochre); }
+        .about-text p { margin-bottom: 20px; }
+
+        /* --- PROCEDURES & SERVICES --- */
+        .list-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .list-item { border-left: 3px solid var(--navy); padding-left: 20px; }
+        .list-item h3 { font-family: var(--font-head); color: var(--ochre); font-size: 1.4rem; margin-bottom: 10px; }
+
+        /* --- GALLERY (BEFORE/AFTER) --- */
+        .gallery-intro { margin-bottom: 60px; font-size: 1.1rem; }
+        .gallery-item { 
+            margin-bottom: 100px; 
+            background: #fff;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid var(--tan);
+        }
+        .gallery-item-text { margin-bottom: 30px; }
+        .gallery-item-text h3 { font-family: var(--font-head); font-size: 1.8rem; color: var(--navy); }
+        .gallery-item-text h4 { font-weight: normal; color: #666; margin-bottom: 15px; font-style: italic; }
+        
+        .slider-wrapper { max-width: 900px; margin: 0 auto; position: relative; border: 8px solid var(--navy); }
+        .slider-container { position: relative; width: 100%; height: 500px; overflow: hidden; background: #eee; }
+        .img-after, .img-before { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .img-before-wrapper { position: absolute; top: 0; left: 0; width: 50%; height: 100%; overflow: hidden; border-right: 3px solid var(--ochre); }
+        .slider-button {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 40px; height: 40px; background: var(--ochre); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; color: #fff; pointer-events: none; z-index: 5;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+        .slider-input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; z-index: 10; }
+
+        /* --- CONTACT --- */
+        footer { background-color: var(--navy); color: var(--tan); padding: 80px 20px; text-align: center; }
+        footer h2 { font-family: var(--font-head); font-size: 2.5rem; margin-bottom: 20px; color: var(--ochre); }
+        footer p { margin-bottom: 10px; font-size: 1.2rem; }
+        .contact-btn {
+            display: inline-block; padding: 15px 40px; margin-top: 30px; background: var(--ochre); color: var(--navy); 
+            text-decoration: none; font-family: var(--font-head); font-weight: bold; font-size: 1.2rem; transition: background 0.3s;
+        }
+        .contact-btn:hover { background: var(--tan); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo"><span class="big">F</span>ine <span class="big">a</span>rt <span class="big">r</span>estoration</a>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#procedures">Procedures</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="home">
+        <div class="home-grid">
+            <div class="home-text">
+                <h2>Welcome to the restoration studio</h2>
+                <p><strong>“Time is the worst enemy of art.”</strong> Although a misquote of Orson Welles’, it could be the motto of this profession. All paintings change and deteriorate with age. Accidents happen, natural elements take their effect. And even if the artwork lived a good, safe life, the natural aging process takes place; varnishes oxidize and turn yellow, dirt and grime accumulates on the surface, and the visual impact and stability of the painting slowly deteriorates.</p>
+                <p>Understanding the range and cause of damage to a painting and recommending the best treatment requires knowledge and experience. Good art conservators are artists trained in chemistry, art history, and material science; they are crafty, patient, and always apprehensive of the treatment going wrong.</p>
+                <p>Choosing an experienced art conservator, if you are looking for one, is crucial. Almost every older painting has been restored at least once before. It is a sad and ironic truth that many times, the most damage to a painting is caused by the mistakes of an inept previous restorer. Until relatively recently, the task of restoring paintings was entrusted to local artists. There were no schools to teach it. Some attempts at restoration cause irreversible damage, and now we can only lament and imagine such painting in its former glory. And the cycle of bad restoration is not over yet – just about every framing shop offers "restoration" services, mostly performed by the master framer himself.</p>
+                <p>It is important to remember that improper restoration can affect the value of a painting negatively, and that many times previous restoration damage cannot be fully corrected.</p>
+                <p>In our work, we follow a strict code of ethics. Every painting is treated with the utmost care and respect, and all treatments are fully reversible, documented, and done with great consideration for the artist's intentions. See for yourselves.</p>
+            </div>
+            <div class="home-img">
+                <img src="LINK_NA_FOTKU_Index_image.jpg" alt="Fine Art Restoration Studio">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="bg-tan">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-wrap">
+            <div class="about-img">
+                <img src="LINK_NA_FOTKU_about_me.jpg" alt="Katja Grauman">
+            </div>
+            <div class="about-text">
+                <p><strong>Katja Grauman, owner of Fine Art Restoration, LLC.</strong></p>
+                <p>I have been a conservator of easel paintings in private practice for almost thirty years. My clients range from well-known galleries, large private collectors, art dealers, and small museums to regular people whose grandmothers’ paintings were damaged during a move.</p>
+                <p>My path to conservation has not been a straight one; resulting not from my own indecision, but from the political situation in socialist Czechoslovakia, the country of my birth. At the time, only a few chosen students with “protektsia”; mostly children of the elite, were allowed to attend the prestigious Academy of the Arts. As a child of intellectuals, I didn’t qualify, and despite my passion and talent, I was only allowed to study art in high school. My life had to take a few interesting but difficult turns and one regime change before I could find my way into this unique profession.</p>
+                <p>Growing up, I witnessed great disregard for my national cultural heritage by the over-zealous bureaucrats who believed that the symbols of the past must be replaced by the simple grey uniformity of the new era. Old castles, historical buildings, churches, and synagogues were left to deteriorate, and religious paintings of lesser importance were discarded. The largest synagogue in my city was converted into a ballroom, its extensive murals plastered over. As a high school student studying art conservation, I fell in love with abandoned, mildewy paintings barely surviving in wet castes. Saving such paintings and helping others to prevent destruction became my dream, and although I was unable to study art conservation at university because of my political situation, I was determined to make it my profession. Years of study, extensive training, and the experience gained from eventually coming to America and taking an apprenticeship made that dream possible.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Services</h2>
+        <div class="list-grid">
+            <div class="list-item">
+                <h3>Art restoration and conservation</h3>
+                <p>Although in many cases a preliminary painting assessment can be done from high-quality detailed photographs over email, the best way to have a painting examined is to bring it to the studio. Here, the painting is safely removed from its frame and its condition is thoroughly assessed. The assessment can take anywhere from twenty minutes to an hour, depending on the complexity of the work. Any treatment that the painting needs will be clearly explained. The cost of restoration is determined and agreed-upon in advance. A written document outlining the condition of the painting and proposed treatment is issued for each painting left in our care.</p>
+            </div>
+            <div class="list-item">
+                <h3>Pre-buying consultation</h3>
+                <p>Are you considering buying a painting, but are unsure about its condition? Does it look too good to be true? Is it a painting or a print? Has it been restored in the past? If so, to what degree? How much would a full restoration add to the overall value of your painting? Is the signature legitimate? We can help you answer these questions, free of cost.</p>
+            </div>
+            <div class="list-item">
+                <h3>Examination of the painting's condition</h3>
+                <p>A knowledgeable look at the painting through the eyes of a restorer/conservator. The overall condition of the painting is thoroughly evaluated and, if needed, restoration treatment is suggested.</p>
+            </div>
+            <div class="list-item">
+                <h3>Collection evaluation</h3>
+                <p>A complex, comprehensive look at a collection of artworks to determine possible issues and help with general maintenance.<br>
+                ♣ Are the paintings properly displayed?<br>
+                ♣ Do some of the paintings need a fresh coat of varnish or a gentle dusting?<br>
+                ♣ Assessment of condition for each painting<br>
+                ♣ Written documentation and cataloguing of each painting</p>
+            </div>
+            <div class="list-item">
+                <h3>Artist research</h3>
+                <p>Many paintings are not signed, or the artist’s signature is either difficult to read or has been damaged. A little bit of detective work and cross-referencing with all available sources can often lead to deciphering the artist. When the artist's name is known, a great deal of information can be found out about previous sales, valuation of the paintings, and more.</p>
+            </div>
+            <div class="list-item">
+                <h3>On-site examination and treatment</h3>
+                <p>Some paintings are either too large or too heavy to be easily transferred to the studio. In such cases, the evaluation of the condition and sometimes even some restoration work can be performed on premises.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="procedures" class="bg-tan">
+        <h2 class="section-title">Common Procedures</h2>
+        <div class="list-grid">
+            <div class="list-item">
+                <h3>Cleaning</h3>
+                <p>Removing old varnish and surface imperfections. This process deals with only the topmost layer of the painting. The most common issues with a painting are either dysfunctional and yellowed varnish or the accumulation of dirt and grime on the surface. Most of the time, both can be removed safely.</p>
+            </div>
+            <div class="list-item">
+                <h3>Tears, Punctures</h3>
+                <p>Small tears and punctures in the painting’s canvas are mended by patching or careful gluing of the fibers back together with the added reinforcement of new threads. The missing paint is in-filled with gesso and in-painted with pigments dissolved in Acryloid B-72.</p>
+            </div>
+            <div class="list-item">
+                <h3>Lining and Striplining</h3>
+                <p>If the stability of a painting has been compromised (by a large tear, for example) a new support is needed to hold the painting together. The original painting is removed from its stretcher and attached to a new piece of fabric using an appropriate choice of adhesive. This process is performed on a vacuum hot table. In some cases, the tacking edges of a painting are too weak and fragile to bear the tension of stretching, and here thin strips of new canvas are glued around the sides of the painting as a reinforcement.</p>
+            </div>
+            <div class="list-item">
+                <h3>Removal of old lining</h3>
+                <p>Unfortunately, many paintings have been lined in the past not out of necessity, but simply for profit. Reversal of lining is usually possible. The removal of a very old and/or failed lining is also performed; in this case the next step is to line the painting anew properly.</p>
+            </div>
+            <div class="list-item">
+                <h3>In-filling and In-painting</h3>
+                <p>Areas of missing, flaked-off paint are in-filled with gesso first, "texturized" to match the thread pattern of the adjacent area and then in-painted carefully with pigments dissolved in Acryloid B-72.</p>
+            </div>
+            <div class="list-item">
+                <h3>Humidity Treatment and Paint Stabilization</h3>
+                <p>Rapid changes in relative humidity, improper storage, or extreme temperature fluctuations can cause serious damage to a painting. The canvas stretches and contracts, the paint layer cracks, lifts, and flakes off. The canvas sags and becomes loose or undulated. In most cases, proper humidity treatment will bring a painting back to plane. Flaking paint can be successfully stabilized and carefully re-adhered.</p>
+            </div>
+            <div class="list-item">
+                <h3>Varnishing</h3>
+                <p>Varnish, like a good sunscreen, protects a painting from the environment, UV light, pollution and dust. It should be fully removable and applied correctly to bring a painting to life.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">Gallery of Finished Projects</h2>
+        
+        <div class="gallery-intro">
+            <p>Each painting coming to our studio presents its own story. It bears touches of previous owners (good and bad), tells us about the environments it was kept in, the wars and epoch changes it survived, and it also reflects on changes in tastes over time. To understand the condition of the painting is a discovery, sometimes full of surprises. An extensive knowledge of art history, as well as the instinctual know-how that only comes from experience, are both equally important qualities in a good art conservator. Together with all the other expected skills, like decent artistic talent, a deep knowledge of chemistry, and a willingness to accept that rusty nails will find a way to jab the fingers no matter how careful one is.</p>
+            <br>
+            <p>We research paintings in our care carefully and consult with the client throughout the process. Still, many times the before and after restoration differences are substantial. No matter how many times, seeing how a properly restored painting comes to life is breathtaking.</p>
+        </div>
+
+        <div class="gallery-item">
+            <div class="gallery-item-text">
+                <h3>“Head of a Woman”</h3>
+                <h4>Paolo Veronese, (1528-1588), Italian | 32x24cm, oil on canvas</h4>
+                <p>Sadly, this beautiful small painting is a cropped fragment of a larger composition. Sometimes, owners decide to cut up a painting into smaller, more manageable pieces. This might be the case here, perhaps for the reason that the painting had extensive damage, only a fraction of the painting was saved. Or, there are other pieces of it somewhere out there. We will never know. One can only imagine how magnificent the original must have been once!</p>
+                <br>
+                <p>In order to conserve and re-stretch this painting, it was lined to an additional canvas. Careful in-fill and in-painting with restoration colors brought back the original artist’s intent.</p>
+            </div>
+            <div class="slider-wrapper">
+                <div class="slider-container">
+                    <img src="LINK_NA_FOTKU_AFTER_Veronese.jpg" class="img-after" alt="After Restoration">
+                    <div class="img-before-wrapper">
+                        <img src="LINK_NA_FOTKU_BEFORE_Veronese.jpg" class="img-before" alt="Before Restoration">
+                    </div>
+                    <div class="slider-button">↔</div>
+                    <input type="range" min="0" max="100" value="50" class="slider-input" oninput="slide(this)">
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <div class="gallery-item-text">
+                <h3>“Roman Charity”</h3>
+                <h4>Giuseppe Bonito, workshop (1707-1789) | Italian, 30” x 24” oil on canvas</h4>
+                <p>The mythological story of Pero, secretly breastfeeding her imprisoned father Cimon was a popular subject in the 17th and 18th centuries, but it fell out of fashion in the subsequent, more conservative periods. That might have been the reason why the old man was eliminated. The result, however, was confusing. A leaning woman with a missing arm lovingly watching an empty ledge. The original topic might not be common, but it makes sense.</p>
+                <br>
+                <p>Very little was wrong with this Neapolitan painting after the removal of the old over-paint. A subject of such filial devotion feels strange to us today, but the vaults of museums are full of such strange paintings deemed unsuitable for modern audiences.</p>
+            </div>
+            <div class="slider-wrapper">
+                <div class="slider-container">
+                    <img src="LINK_NA_FOTKU_AFTER_RomanCharity.jpg" class="img-after" alt="After">
+                    <div class="img-before-wrapper">
+                        <img src="LINK_NA_FOTKU_BEFORE_RomanCharity.jpg" class="img-before" alt="Before">
+                    </div>
+                    <div class="slider-button">↔</div>
+                    <input type="range" min="0" max="100" value="50" class="slider-input" oninput="slide(this)">
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <div class="gallery-item-text">
+                <h3>“Portrait of a Woman”</h3>
+                <h4>Unsigned, American, 19th century | 30” x 25”, oil on canvas</h4>
+                <p>19th century ancestral portraits of successful Americans are quite common in any decent restoration practice. Women, especially young women, are highly collectable. They were usually painted as pairs; a husband and wife, turned towards each other, with a standard size of 30”x25”. They were usually housed in simple architectural gold-leafed frames.</p>
+                <br>
+                <p>Over time, many are passed on to family descendants, but the connection to the actual person depicted in the painting is lost. Some of these paintings end up in attics or basements, waiting for a good samaritan savior. Having such a direct, tangible connection to the American past is becoming rarer and rarer. Once restored, though, the visual impact of these portraits is undeniable.</p>
+            </div>
+            <div class="slider-wrapper">
+                <div class="slider-container">
+                    <img src="LINK_NA_FOTKU_AFTER_PortraitWoman.jpg" class="img-after" alt="After">
+                    <div class="img-before-wrapper">
+                        <img src="LINK_NA_FOTKU_BEFORE_PortraitWoman.jpg" class="img-before" alt="Before">
+                    </div>
+                    <div class="slider-button">↔</div>
+                    <input type="range" min="0" max="100" value="50" class="slider-input" oninput="slide(this)">
+                </div>
+            </div>
+        </div>
+
+        </section>
+
+    <footer id="contact">
+        <h2>Fine Art Restoration, LLC.</h2>
+        <p>Located in Arlington, Virginia</p>
+        <p>Serving the Washington, DC metro area and beyond.</p>
+        <br>
+        <p><strong>Phone:</strong> 703-399-1815</p>
+        <p><strong>Email:</strong> rstudio@gmail.com</p>
+        
+        <a href="mailto:rstudio@gmail.com" class="contact-btn">Contact the Studio</a>
+    </footer>
+
+    <script>
+        function slide(element) {
+            const container = element.parentElement;
+            const beforeWrapper = container.querySelector('.img-before-wrapper');
+            const sliderButton = container.querySelector('.slider-button');
+            const value = element.value + '%';
+            
+            beforeWrapper.style.width = value;
+            sliderButton.style.left = value;
+        }
+    </script>
+</body>
+</html>
